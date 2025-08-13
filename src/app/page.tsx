@@ -219,6 +219,7 @@ export default function Home() {
           </form>
         )}
 
+        
         {step === 'questions' && (
           <div className={styles.card}>
             <h2 className={styles.tittleResultSection}>INTERVIEW TIME</h2>
