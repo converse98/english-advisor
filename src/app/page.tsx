@@ -1,6 +1,8 @@
 "use client"; // 👈 ¡MUY IMPORTANTE para que la interactividad funcione!
 
 import { useState, useEffect } from 'react';
+import Image from "next/image";
+import illustration from "../../public/titleimage.png";
 import { useForm, Controller } from 'react-hook-form';
 import styles from './page.module.css'; // Actualizado para importar los estilos locales
 
@@ -23,6 +25,7 @@ type Evaluation = {
     recomendation: string;
     example: string;
   }[];
+  pathlearning: string;
 };
 
 export default function Home() {
@@ -140,8 +143,24 @@ export default function Home() {
   
   return (
     <main className={styles.main}>
-        <h1 className={styles.title}>🚀 English Skill Advisor</h1>
-        <p className={styles.description}>Get personalized interview questions and AI-powered feedback to boost your professional English.</p>
+        <div className={styles.header}>
+          <div className={styles.headerImage}>
+            <Image
+              src={illustration}
+              alt="English Skill Advisor Illustration"
+              fill
+              className={styles.illustration}
+            />
+          </div>
+          <div className={styles.headerText}>
+            <h1 className={styles.title}>English Skill Advisor</h1>
+            <p className={styles.description}>
+              Get personalized interview questions and AI-powered feedback to boost your professional English.
+            </p>
+          </div>
+        </div>
+
+
 
         {error && <p className={styles.error}>{error}</p>}
 
@@ -278,6 +297,10 @@ export default function Home() {
                   ))}
                 </tbody>
               </table>
+            </div>
+            <div className={styles.resultSection}>
+              <h3>Ruta de aprendizaje</h3>
+              <p className={styles.txtCard}>{evaluation.pathlearning}</p>
             </div>
             <button onClick={resetApp} className={styles.button}>Volver a empezar</button>
           </div>

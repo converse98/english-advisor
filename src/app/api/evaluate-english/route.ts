@@ -29,8 +29,9 @@ export async function POST(request: Request) {
         - "recomendation" (Recomendación de acuerdo al indicador, en base al score obtenido)
         - "example" (Ejemplo de respuesta ideal o frase breve que muestre cómo el usuario debió responder para cumplir con este indicador. Importante que este valor si me lo devuelvas en inglés.)
         Evalúa al menos estos indicadores: Precisión gramatical, Rango de vocabulario, Precisión ortográfica, Estructura de oraciones, Cohesión y coherencia, Cumplimiento de la tarea, Registro y tono, Puntuación, Precisión léxica y Complejidad de ideas.
+      3. Crea una "pathlearning" que indique en 1 o 2 líneas la ruta de aprendizaje que puede seguir el usuario, con tópicos exactos que ayudarán al usuario a lograr el nivel deseado. Ejemplo de rpta: 'Tópico 1 -> Tópico 2 -> Tópico 3 -> Tópico 4'. Colocas los tópicos que creas necesario, pero almenos 4.
 
-      Devuelve ÚNICAMENTE un objeto JSON válido con las claves "generalRecommendation" y "evaluationTable". 
+      Devuelve ÚNICAMENTE un objeto JSON válido con las claves "generalRecommendation","evaluationTable" y "pathlearning". 
       No añadas texto antes o después del JSON.  
       Es muy importante: respóndeme todo en español, a excepcón del campo "example".
 

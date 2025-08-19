@@ -5,15 +5,29 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: lightblue;
+    --background: #F9FAFB;
     --foreground: #ededed;
   }
+}
+
+input:invalid,
+textarea:invalid,
+select:invalid {
+  box-shadow: none !important;
+  border-color: #CBD5E1 !important;
+  outline: none !important;
+}
+
+input:focus:invalid {
+  border-color: #3B82F6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
 }
 
 html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
+  background: #F8FAFC !important;
 }
 
 body {

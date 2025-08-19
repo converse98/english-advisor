@@ -121,7 +121,7 @@ async function generateIntelligentQuestions(userProfile: UserProfile): Promise<s
         "messages": [
           {
             "role": "user",
-            "content": "Eres un experto entrevistador de programadores. A partir de la siguiente presentación, genera 3 preguntas en inglés de acuerdo al siguiente nivel de ingles: " + userProfile.desiredLevel + ", que permitan al postulante responder con base en su experiencia. Devuelve las preguntas en formato JSON.\\\\n\\\\nPresentación:\\\\n " + presentation
+            "content": "Eres un experto entrevistador de programadores. A partir de la siguiente presentación, genera 3 preguntas en inglés de acuerdo al siguiente nivel de ingles: " + userProfile.desiredLevel + ", que permitan al postulante responder con base en su experiencia. Devuelve las preguntas en formato JSON. El formato debe ser estrictamente un array de strings, sin objetos ni campos adicionales. Devuelve el resultado estrictamente como un array JSON de strings, no como texto plano. No uses comillas simples para encerrar todo el array.\\\\n\\\\nPresentación:\\\\n " + presentation
           }
         ],
         "temperature": 0.7,
@@ -137,8 +137,9 @@ async function generateIntelligentQuestions(userProfile: UserProfile): Promise<s
     const result = await response.json();
     console.log("API Response:", result);
 
-    let responseNotFormatted = result.choices[0].message.content;
-
+    console.log(JSON.parse(result.choices[0].message.content))
+    const questions = JSON.parse(result.choices[0].message.content);
+/* 
     const firstBrace = responseNotFormatted.indexOf('{');
     const lastBrace = responseNotFormatted.lastIndexOf('}');
 
@@ -147,7 +148,7 @@ async function generateIntelligentQuestions(userProfile: UserProfile): Promise<s
     }
 
     const responseFormatted = JSON.parse(responseNotFormatted);
-    const {questions} = responseFormatted;
+    const {questions} = responseFormatted; */
     console.log("🎯 API response preview:", questions);
     
     return questions;
